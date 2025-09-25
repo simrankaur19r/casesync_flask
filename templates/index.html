@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% block title %}CaseSync - Legal Research Made Easy{% endblock %}
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 text-center">
+            <div class="hero-section p-5 bg-gradient rounded-3 shadow">
+                <h1 class="display-4 mb-4">
+                    <i class="fas fa-gavel text-primary me-3"></i>
+                    Welcome to CaseSync
+                </h1>
+                <p class="lead mb-4">
+                    AI-powered legal research platform combining GPT-4 intelligence with comprehensive case analysis.
+                    Get instant insights, similar case matches, and professional guidance for your legal queries.
+                </p>
+                <div class="d-flex justify-content-center gap-3 mb-4">
+                    <span class="badge bg-primary fs-6 px-3 py-2">
+                        <i class="fas fa-brain me-1"></i>GPT-4 Powered
+                    </span>
+                    <span class="badge bg-success fs-6 px-3 py-2">
+                        <i class="fas fa-shield-alt me-1"></i>Secure & Private
+                    </span>
+                    <span class="badge bg-info fs-6 px-3 py-2">
+                        <i class="fas fa-lightning me-1"></i>Fast Analysis
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Query Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-search me-2"></i>Legal Research Query
+                    </h3>
+                    <p class="card-text mt-2 mb-0 opacity-75">
+                        Describe your legal question or scenario for AI-powered analysis
+                    </p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form action="{{ url_for('search') }}" method="POST" id="queryForm">
+                        <!-- Legal Query Input -->
+                        <div class="mb-4">
+                            <label for="legal_query" class="form-label fw-bold">
+                                <i class="fas fa-question-circle me-1"></i>Legal Query *
+                            </label>
+                            <textarea 
+                                class="form-control form-control-lg" 
+                                id="legal_query" 
+                                name="legal_query" 
+                                rows="6" 
+                                placeholder="Example: A solicitor disclosed confidential client information to a third party without consent. The client suffered financial loss as a result. What legal principles apply and what remedies might be available?"
+                                required
+                                minlength="10"
+                                maxlength="2000">{{ request.form.get('legal_query', '') }}</textarea>
+                            <div class="form-text">
+                                <span id="charCount">0</span>/2000 characters 
+                                (minimum 10 characters required)
+                            </div>
+                            <div id="query-feedback" class="small mt-1"></div>
+                        </div>
+                        <div class="row mb-4">
+                            <!-- Case Type Selection -->
+                            <div class="col-md-6">
+                                <label for="case_type" class="form-label fw-bold">
+                                    <i class="fas fa-tags me-1"></i>Case Type
+                                </label>
+                                <select class="form-select" id="case_type" name="case_type">
+                                    <option value="general">General Legal Query</option>
+                                    <option value="criminal">Criminal Law</option>
+                                    <option value="civil">Civil Law</option>
+                                    <option value="commercial">Commercial Law</option>
+                                    <option value="family">Family Law</option>
+                                    <option value="employment">Employment Law</option>
+                                    <option value="property">Property Law</option>
+                                    <option value="tort">Tort Law</option>
+                                    <option value="contract">Contract Law</option>
+                                    <option value="constitutional">Constitutional Law</option>
+                                    <option value="administrative">Administrative Law</option>
+                                    <option value="intellectual_property">Intellectual Property</option>
+                                </select>
+                            </div>
+                            <!-- Jurisdiction Selection -->
+                            <div class="col-md-6">
+                                <label for="jurisdiction" class="form-label fw-bold">
+                                    <i class="fas fa-globe me-1"></i>Jurisdiction
+                                </label>
+                                <select class="form-select" id="jurisdiction" name="jurisdiction">
+                                    <option value="uk">United Kingdom</option>
+                                    <option value="us">United States</option>
+                                    <option value="eu">European Union</option>
+                                    <option value="canada">Canada</option>
+                                    <option value="australia">Australia</option>
+                                    <option value="international">International</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5" id="analyzeBtn">
+                                <i class="fas fa-cog me-2"></i>
+                                <span class="btn-text">Analyze Legal Query</span>
+                                <div class="spinner-border spinner-border-sm ms-2 d-none" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary btn-lg px-4">
+                                <i class="fas fa-undo me-2"></i>Clear Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Features Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-star me-2 text-warning"></i>Key Features
+            </h2>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-brain fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">AI-Powered Analysis</h5>
+                    <p class="card-text">
+                        Advanced GPT-4 technology analyzes your legal queries and provides 
+                        comprehensive insights with high accuracy and relevance.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-search fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title">Case Matching</h5>
+                    <p class="card-text">
+                        Intelligent algorithms find similar legal cases and precedents 
+                        relevant to your query, helping build stronger legal arguments.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-file-alt fa-3x text-info"></i>
+                    </div>
+                    <h5 class="card-title">Summarized Advice</h5>
+                    <p class="card-text">
+                        Get clear, actionable legal advice summarized from multiple AI models, 
+                        with risk assessments and next step recommendations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- How It Works Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-cogs me-2 text-primary"></i>How CaseSync Works
+            </h2>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 text-center">
+            <div class="process-step">
+                <div class="step-number bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                    1
+                </div>
+                <h6 class="fw-bold">Enter Query</h6>
+                <p class="small text-muted">
+                    Describe your legal question or scenario in the form above
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="process-step">
+                <div class="step-number bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                    2
+                </div>
+                <h6 class="fw-bold">AI Analysis</h6>
+                <p class="small text-muted">
+                    GPT-4 processes your query and analyzes relevant legal principles
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="process-step">
+                <div class="step-number bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                    3
+                </div>
+                <h6 class="fw-bold">Case Matching</h6>
+                <p class="small text-muted">
+                    System finds similar cases and precedents from legal database
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3 text-center">
+            <div class="process-step">
+                <div class="step-number bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                    4
+                </div>
+                <h6 class="fw-bold">Results</h6>
+                <p class="small text-muted">
+                    Receive comprehensive analysis, advice, and similar cases
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Sample Queries Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-lightbulb me-2 text-warning"></i>Sample Legal Queries
+            </h3>
+            <p class="text-center text-muted mb-4">
+                Not sure what to ask? Try one of these example queries:
+            </p>
+        </div>
+    </div>
+    <div class="row g-3 mb-5">
+        <div class="col-md-6">
+            <div class="card border-left-primary h-100">
+                <div class="card-body">
+                    <h6 class="card-title text-primary">
+                        <i class="fas fa-handshake me-2"></i>Contract Breach
+                    </h6>
+                    <p class="card-text small">
+                        "A software company failed to deliver a project on time, causing the client 
+                        to lose a major contract. What remedies are available for breach of contract?"
+                    </p>
+                    <button class="btn btn-outline-primary btn-sm sample-query-btn">
+                        <i class="fas fa-plus me-1"></i>Use This Query
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-left-success h-100">
+                <div class="card-body">
+                    <h6 class="card-title text-success">
+                        <i class="fas fa-user-injured me-2"></i>Negligence Claim
+                    </h6>
+                    <p class="card-text small">
+                        "A patient was injured due to a doctor's failure to follow standard medical 
+                        procedures. What elements must be proven for a medical negligence claim?"
+                    </p>
+                    <button class="btn btn-outline-success btn-sm sample-query-btn">
+                        <i class="fas fa-plus me-1"></i>Use This Query
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-left-info h-100">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-building me-2"></i>Employment Law
+                    </h6>
+                    <p class="card-text small">
+                        "An employee was dismissed without proper notice after raising concerns about 
+                        workplace safety. Could this constitute unfair dismissal?"
+                    </p>
+                    <button class="btn btn-outline-info btn-sm sample-query-btn">
+                        <i class="fas fa-plus me-1"></i>Use This Query
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-left-warning h-100">
+                <div class="card-body">
+                    <h6 class="card-title text-warning">
+                        <i class="fas fa-user-secret me-2"></i>Confidentiality
+                    </h6>
+                    <p class="card-text small">
+                        "A solicitor accidentally sent confidential client documents to the wrong recipient. 
+                        What are the professional and legal implications?"
+                    </p>
+                    <button class="btn btn-outline-warning btn-sm sample-query-btn">
+                        <i class="fas fa-plus me-1"></i>Use This Query
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+.border-left-primary {
+    border-left: 4px solid var(--bs-primary) !important;
+}
+.border-left-success {
+    border-left: 4px solid var(--bs-success) !important;
+}
+.border-left-info {
+    border-left: 4px solid var(--bs-info) !important;
+}
+.border-left-warning {
+    border-left: 4px solid var(--bs-warning) !important;
+}
+.step-number {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.feature-icon {
+    transition: transform 0.3s ease;
+}
+.card:hover .feature-icon {
+    transform: scale(1.1);
+}
+.form-control:focus, .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+</style>
+{% endblock %}

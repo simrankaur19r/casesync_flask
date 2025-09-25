@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% block title %}Query History - CaseSync{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-4 mb-4">
+                    <i class="fas fa-history text-primary me-3"></i>
+                    Query History
+                </h1>
+                <p class="lead text-muted">
+                    View your recent legal research queries
+                </p>
+            </div>
+
+            {% if last_query %}
+            <div class="card shadow-lg mb-5">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-clock me-2"></i>Last Query
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="text-muted mb-2">Query:</h6>
+                            <p class="mb-3 p-3 bg-light rounded">{{ last_query.query }}</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Case Type:</small>
+                                <span class="badge bg-secondary">{{ last_query.case_type.title() }}</span>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Jurisdiction:</small>
+                                <span class="badge bg-info">{{ last_query.jurisdiction.upper() }}</span>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Date:</small>
+                                <span class="small">{{ last_query.timestamp[:19].replace('T', ' ') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <form action="{{ url_for('search') }}" method="POST" style="display: inline;">
+                            <input type="hidden" name="legal_query" value="{{ last_query.query }}">
+                            <input type="hidden" name="case_type" value="{{ last_query.case_type }}">
+                            <input type="hidden" name="jurisdiction" value="{{ last_query.jurisdiction }}">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-redo me-1"></i>Run Again
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="card shadow-lg">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-search fa-5x text-muted opacity-50"></i>
+                    </div>
+                    <h3 class="text-muted mb-3">No Query History</h3>
+                    <p class="text-muted mb-4">
+                        You haven't run any legal research queries yet. Start by submitting your first query!
+                    </p>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus me-2"></i>Start New Query
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Local Storage History (JavaScript-based) -->
+            <div class="card shadow-lg" id="local-history-card" style="display: none;">
+                <div class="card-header bg-success text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-list me-2"></i>Recent Queries
+                    </h3>
+                </div>
+                <div class="card-body p-0">
+                    <div id="history-list" class="list-group list-group-flush">
+                        <!-- History items will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <button class="btn btn-outline-danger btn-sm" onclick="clearHistory()">
+                        <i class="fas fa-trash me-1"></i>Clear History
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadLocalHistory();
+});
+
+function loadLocalHistory() {
+    try {
+        const history = JSON.parse(localStorage.getItem('casesync_history') || '[]');
+        const historyCard = document.getElementById('local-history-card');
+        const historyList = document.getElementById('history-list');
+        
+        if (history.length > 0) {
+            historyCard.style.display = 'block';
+            
+            const historyHTML = history.map((item, index) => `
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1 me-3">
+                            <h6 class="mb-1">Query ${index + 1}</h6>
+                            <p class="mb-1">${item.query.substring(0, 150)}${item.query.length > 150 ? '...' : ''}</p>
+                            <small class="text-muted">
+                                ${new Date(item.timestamp).toLocaleDateString()} • 
+                                ${item.caseType || 'General'} • 
+                                ${(item.jurisdiction || 'UK').toUpperCase()}
+                            </small>
+                        </div>
+                        <div class="btn-group-vertical" role="group">
+                            <button class="btn btn-outline-primary btn-sm" onclick="loadHistoryItem(${index})">
+                                <i class="fas fa-upload me-1"></i>Load
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" onclick="rerunHistoryItem(${index})">
+                                <i class="fas fa-play me-1"></i>Run
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            historyList.innerHTML = historyHTML;
+        }
+    } catch (e) {
+        console.warn('Could not load local history:', e);
+    }
+}
+
+function loadHistoryItem(index) {
+    try {
+        const history = JSON.parse(localStorage.getItem('casesync_history') || '[]');
+        const item = history[index];
+        
+        if (item) {
+            const form = document.createElement('form');
+            form.action = '{{ url_for("index") }}';
+            form.method = 'GET';
+            
+            const queryInput = document.createElement('input');
+            queryInput.type = 'hidden';
+            queryInput.name = 'preload_query';
+            queryInput.value = item.query;
+            form.appendChild(queryInput);
+            
+            const caseTypeInput = document.createElement('input');
+            caseTypeInput.type = 'hidden';
+            caseTypeInput.name = 'preload_case_type';
+            caseTypeInput.value = item.caseType || 'general';
+            form.appendChild(caseTypeInput);
+            
+            const jurisdictionInput = document.createElement('input');
+            jurisdictionInput.type = 'hidden';
+            jurisdictionInput.name = 'preload_jurisdiction';
+            jurisdictionInput.value = item.jurisdiction || 'uk';
+            form.appendChild(jurisdictionInput);
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
+    } catch (e) {
+        console.error('Could not load history item:', e);
+        alert('Could not load history item');
+    }
+}
+
+function rerunHistoryItem(index) {
+    try {
+        const history = JSON.parse(localStorage.getItem('casesync_history') || '[]');
+        const item = history[index];
+        
+        if (item) {
+            const form = document.createElement('form');
+            form.action = '{{ url_for("search") }}';
+            form.method = 'POST';
+            
+            const queryInput = document.createElement('input');
+            queryInput.type = 'hidden';
+            queryInput.name = 'legal_query';
+            queryInput.value = item.query;
+            form.appendChild(queryInput);
+            
+            const caseTypeInput = document.createElement('input');
+            caseTypeInput.type = 'hidden';
+            caseTypeInput.name = 'case_type';
+            caseTypeInput.value = item.caseType || 'general';
+            form.appendChild(caseTypeInput);
+            
+            const jurisdictionInput = document.createElement('input');
+            jurisdictionInput.type = 'hidden';
+            jurisdictionInput.name = 'jurisdiction';
+            jurisdictionInput.value = item.jurisdiction || 'uk';
+            form.appendChild(jurisdictionInput);
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
+    } catch (e) {
+        console.error('Could not rerun history item:', e);
+        alert('Could not rerun history item');
+    }
+}
+
+function clearHistory() {
+    if (confirm('Are you sure you want to clear all query history? This cannot be undone.')) {
+        localStorage.removeItem('casesync_history');
+        localStorage.removeItem('casesync_draft');
+        location.reload();
+    }
+}
+</script>
+{% endblock %}

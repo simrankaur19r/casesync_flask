@@ -1,0 +1,284 @@
+2025-09-19 21:52:13,432 - casesync - ERROR - app.py:180 - Internal server error: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2025-09-19 21:52:16,397 - casesync - ERROR - app.py:180 - Internal server error: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2025-09-19 21:52:18,363 - casesync - ERROR - app.py:180 - Internal server error: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2025-09-19 21:52:19,737 - casesync - ERROR - app.py:180 - Internal server error: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+2025-09-19 22:20:54,387 - casesync - INFO - app.py:54 - Processing legal query - Type: general, Jurisdiction: uk
+2025-09-19 22:31:03,970 - casesync - INFO - app.py:54 - Processing legal query - Type: general, Jurisdiction: uk
+2025-09-22 22:37:50,530 - casesync - INFO - app.py:49 - Received query: A patient was injured due to a doctor's failure to...
+2025-09-22 22:37:50,549 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-22 22:37:50,551 - casesync - INFO - app.py:66 - Starting AI processing...
+2025-09-22 22:37:50,551 - casesync - INFO - app.py:110 - Step 1: Getting AI responses...
+2025-09-22 22:38:03,783 - casesync - INFO - app.py:49 - Received query: A patient was injured due to a doctor's failure to...
+2025-09-22 22:38:03,783 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-22 22:38:03,784 - casesync - INFO - app.py:66 - Starting AI processing...
+2025-09-22 22:38:03,785 - casesync - INFO - app.py:110 - Step 1: Getting AI responses...
+2025-09-22 22:38:04,722 - casesync - INFO - app.py:49 - Received query: A patient was injured due to a doctor's failure to...
+2025-09-22 22:38:04,722 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-22 22:38:04,723 - casesync - INFO - app.py:66 - Starting AI processing...
+2025-09-22 22:38:04,723 - casesync - INFO - app.py:110 - Step 1: Getting AI responses...
+2025-09-22 22:38:05,472 - casesync - INFO - app.py:49 - Received query: A patient was injured due to a doctor's failure to...
+2025-09-22 22:38:05,473 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-22 22:38:05,473 - casesync - INFO - app.py:66 - Starting AI processing...
+2025-09-22 22:38:05,474 - casesync - INFO - app.py:110 - Step 1: Getting AI responses...
+2025-09-22 22:38:30,879 - casesync - INFO - app.py:113 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-22 22:38:30,880 - casesync - INFO - app.py:115 - Step 2: Finding similar cases...
+2025-09-22 22:38:30,941 - casesync - INFO - app.py:118 - Found 1 similar cases
+2025-09-22 22:38:30,941 - casesync - INFO - app.py:120 - Step 3: Generating summary...
+2025-09-22 22:38:34,601 - casesync - INFO - app.py:123 - Summary generated
+2025-09-22 22:38:34,601 - casesync - INFO - app.py:125 - Step 4: Generating advice...
+2025-09-22 22:38:34,602 - casesync - INFO - app.py:127 - Advice generated
+2025-09-22 22:38:34,602 - casesync - INFO - app.py:129 - Step 5: Extracting keywords...
+2025-09-22 22:38:34,605 - casesync - INFO - app.py:133 - Extracted 10 keywords
+2025-09-22 22:38:34,606 - casesync - INFO - app.py:146 - Results structured successfully
+2025-09-22 22:38:34,606 - casesync - INFO - app.py:68 - AI processing completed
+2025-09-22 22:38:44,519 - casesync - INFO - app.py:113 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-22 22:38:44,549 - casesync - INFO - app.py:115 - Step 2: Finding similar cases...
+2025-09-22 22:38:44,551 - casesync - INFO - app.py:118 - Found 1 similar cases
+2025-09-22 22:38:44,552 - casesync - INFO - app.py:120 - Step 3: Generating summary...
+2025-09-22 22:38:44,600 - casesync - INFO - app.py:123 - Summary generated
+2025-09-22 22:38:44,600 - casesync - INFO - app.py:125 - Step 4: Generating advice...
+2025-09-22 22:38:44,601 - casesync - INFO - app.py:127 - Advice generated
+2025-09-22 22:38:44,601 - casesync - INFO - app.py:129 - Step 5: Extracting keywords...
+2025-09-22 22:38:44,612 - casesync - INFO - app.py:133 - Extracted 10 keywords
+2025-09-22 22:38:44,612 - casesync - INFO - app.py:146 - Results structured successfully
+2025-09-22 22:38:44,612 - casesync - INFO - app.py:68 - AI processing completed
+2025-09-22 22:38:45,531 - casesync - INFO - app.py:113 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-22 22:38:45,532 - casesync - INFO - app.py:115 - Step 2: Finding similar cases...
+2025-09-22 22:38:45,533 - casesync - INFO - app.py:118 - Found 1 similar cases
+2025-09-22 22:38:45,534 - casesync - INFO - app.py:120 - Step 3: Generating summary...
+2025-09-22 22:38:45,614 - casesync - INFO - app.py:123 - Summary generated
+2025-09-22 22:38:45,615 - casesync - INFO - app.py:125 - Step 4: Generating advice...
+2025-09-22 22:38:45,615 - casesync - INFO - app.py:127 - Advice generated
+2025-09-22 22:38:45,616 - casesync - INFO - app.py:129 - Step 5: Extracting keywords...
+2025-09-22 22:38:45,625 - casesync - INFO - app.py:133 - Extracted 10 keywords
+2025-09-22 22:38:45,626 - casesync - INFO - app.py:146 - Results structured successfully
+2025-09-22 22:38:45,626 - casesync - INFO - app.py:68 - AI processing completed
+2025-09-22 22:38:56,631 - casesync - INFO - app.py:113 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-22 22:38:56,632 - casesync - INFO - app.py:115 - Step 2: Finding similar cases...
+2025-09-22 22:38:56,635 - casesync - INFO - app.py:118 - Found 1 similar cases
+2025-09-22 22:38:56,635 - casesync - INFO - app.py:120 - Step 3: Generating summary...
+2025-09-22 22:38:56,673 - casesync - INFO - app.py:123 - Summary generated
+2025-09-22 22:38:56,673 - casesync - INFO - app.py:125 - Step 4: Generating advice...
+2025-09-22 22:38:56,674 - casesync - INFO - app.py:127 - Advice generated
+2025-09-22 22:38:56,674 - casesync - INFO - app.py:129 - Step 5: Extracting keywords...
+2025-09-22 22:38:56,676 - casesync - INFO - app.py:133 - Extracted 10 keywords
+2025-09-22 22:38:56,677 - casesync - INFO - app.py:146 - Results structured successfully
+2025-09-22 22:38:56,677 - casesync - INFO - app.py:68 - AI processing completed
+2025-09-23 00:30:29,413 - casesync - INFO - app.py:49 - Received query: My employer terminated my contract without followi...
+2025-09-23 00:30:29,415 - casesync - INFO - app.py:50 - Case type: employment, Jurisdiction: uk
+2025-09-23 00:30:29,417 - casesync - INFO - app.py:66 - Starting AI processing...
+2025-09-23 00:30:29,418 - casesync - INFO - app.py:110 - Step 1: Getting AI responses...
+2025-09-23 00:31:23,348 - casesync - INFO - app.py:113 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-23 00:31:23,348 - casesync - INFO - app.py:115 - Step 2: Finding similar cases...
+2025-09-23 00:31:23,413 - casesync - INFO - app.py:118 - Found 0 similar cases
+2025-09-23 00:31:23,414 - casesync - INFO - app.py:120 - Step 3: Generating summary...
+2025-09-23 00:31:27,219 - casesync - INFO - app.py:123 - Summary generated
+2025-09-23 00:31:27,220 - casesync - INFO - app.py:125 - Step 4: Generating advice...
+2025-09-23 00:31:27,220 - casesync - INFO - app.py:127 - Advice generated
+2025-09-23 00:31:27,221 - casesync - INFO - app.py:129 - Step 5: Extracting keywords...
+2025-09-23 00:31:27,231 - casesync - INFO - app.py:133 - Extracted 10 keywords
+2025-09-23 00:31:27,231 - casesync - INFO - app.py:146 - Results structured successfully
+2025-09-23 00:31:27,232 - casesync - INFO - app.py:68 - AI processing completed
+2025-09-23 00:41:29,405 - casesync - INFO - app.py:49 - Received query: ...
+2025-09-23 00:41:29,406 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-23 00:41:49,107 - casesync - INFO - app.py:49 - Received query: ...
+2025-09-23 00:41:49,107 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-23 00:42:26,782 - casesync - INFO - app.py:49 - Received query: ...
+2025-09-23 00:42:26,783 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-23 00:44:00,741 - casesync - INFO - app.py:49 - Received query: ...
+2025-09-23 00:44:00,742 - casesync - INFO - app.py:50 - Case type: general, Jurisdiction: uk
+2025-09-23 00:54:07,770 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 00:54:07,787 - casesync - INFO - app.py:50 - Raw form data: {}
+2025-09-23 00:54:07,787 - casesync - INFO - app.py:51 - Legal query raw: 'NOT_FOUND'
+2025-09-23 00:54:07,788 - casesync - INFO - app.py:52 - Legal query stripped: ''
+2025-09-23 00:54:07,788 - casesync - INFO - app.py:53 - Query length: 0
+2025-09-23 00:54:07,788 - casesync - INFO - app.py:54 - Case type: general
+2025-09-23 00:54:07,789 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 00:54:07,789 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 00:54:07,790 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 00:54:07,790 - casesync - WARNING - app.py:61 - VALIDATION FAILED: Empty query
+2025-09-23 00:58:42,375 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 00:58:42,376 - casesync - INFO - app.py:50 - Raw form data: {}
+2025-09-23 00:58:42,376 - casesync - INFO - app.py:51 - Legal query raw: 'NOT_FOUND'
+2025-09-23 00:58:42,376 - casesync - INFO - app.py:52 - Legal query stripped: ''
+2025-09-23 00:58:42,377 - casesync - INFO - app.py:53 - Query length: 0
+2025-09-23 00:58:42,377 - casesync - INFO - app.py:54 - Case type: general
+2025-09-23 00:58:42,378 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 00:58:42,379 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 00:58:42,379 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 00:58:42,380 - casesync - WARNING - app.py:61 - VALIDATION FAILED: Empty query
+2025-09-23 01:03:18,443 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 01:03:18,444 - casesync - INFO - app.py:50 - Raw form data: {'legal_query': 'My landlord has refused to carry out urgent repairs to the heating system in my rented flat, despite repeated requests. This has left me without heating during winter. What legal obligations does the landlord have, and what remedies or actions can I take under UK housing law?', 'case_type': 'property', 'jurisdiction': 'uk'}
+2025-09-23 01:03:18,445 - casesync - INFO - app.py:51 - Legal query raw: 'My landlord has refused to carry out urgent repairs to the heating system in my rented flat, despite repeated requests. This has left me without heating during winter. What legal obligations does the landlord have, and what remedies or actions can I take under UK housing law?'
+2025-09-23 01:03:18,445 - casesync - INFO - app.py:52 - Legal query stripped: 'My landlord has refused to carry out urgent repairs to the heating system in my rented flat, despite repeated requests. This has left me without heating during winter. What legal obligations does the landlord have, and what remedies or actions can I take under UK housing law?'
+2025-09-23 01:03:18,446 - casesync - INFO - app.py:53 - Query length: 276
+2025-09-23 01:03:18,446 - casesync - INFO - app.py:54 - Case type: property
+2025-09-23 01:03:18,446 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 01:03:18,447 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 01:03:18,447 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 01:03:18,448 - casesync - INFO - app.py:76 - VALIDATION PASSED: Basic checks OK
+2025-09-23 01:03:18,448 - casesync - INFO - app.py:85 - Query stored in session
+2025-09-23 01:03:18,449 - casesync - INFO - app.py:88 - Starting AI processing...
+2025-09-23 01:03:18,450 - casesync - INFO - app.py:146 - Step 1: Getting AI responses...
+2025-09-23 01:03:50,227 - casesync - INFO - app.py:149 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-23 01:03:50,228 - casesync - INFO - app.py:151 - Step 2: Finding similar cases...
+2025-09-23 01:03:50,294 - casesync - INFO - app.py:154 - Found 0 similar cases
+2025-09-23 01:03:50,294 - casesync - INFO - app.py:156 - Step 3: Generating summary...
+2025-09-23 01:03:53,686 - casesync - INFO - app.py:159 - Summary generated
+2025-09-23 01:03:53,687 - casesync - INFO - app.py:161 - Step 4: Generating advice...
+2025-09-23 01:03:53,687 - casesync - INFO - app.py:163 - Advice generated
+2025-09-23 01:03:53,687 - casesync - INFO - app.py:165 - Step 5: Extracting keywords...
+2025-09-23 01:03:53,689 - casesync - INFO - app.py:169 - Extracted 10 keywords
+2025-09-23 01:03:53,689 - casesync - INFO - app.py:182 - Results structured successfully
+2025-09-23 01:03:53,690 - casesync - INFO - app.py:90 - AI processing completed
+2025-09-23 01:03:53,690 - casesync - INFO - app.py:104 - SUCCESS: Rendering results page
+2025-09-23 01:10:36,137 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 01:10:36,137 - casesync - INFO - app.py:50 - Raw form data: {'legal_query': 'What are the basic principles of contract law in the United Kingdom, and how do they apply to everyday agreements?', 'case_type': 'general', 'jurisdiction': 'uk'}
+2025-09-23 01:10:36,138 - casesync - INFO - app.py:51 - Legal query raw: 'What are the basic principles of contract law in the United Kingdom, and how do they apply to everyday agreements?'
+2025-09-23 01:10:36,139 - casesync - INFO - app.py:52 - Legal query stripped: 'What are the basic principles of contract law in the United Kingdom, and how do they apply to everyday agreements?'
+2025-09-23 01:10:36,139 - casesync - INFO - app.py:53 - Query length: 114
+2025-09-23 01:10:36,140 - casesync - INFO - app.py:54 - Case type: general
+2025-09-23 01:10:36,140 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 01:10:36,141 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 01:10:36,141 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 01:10:36,142 - casesync - INFO - app.py:76 - VALIDATION PASSED: Basic checks OK
+2025-09-23 01:10:36,142 - casesync - INFO - app.py:85 - Query stored in session
+2025-09-23 01:10:36,143 - casesync - INFO - app.py:88 - Starting AI processing...
+2025-09-23 01:10:36,143 - casesync - INFO - app.py:146 - Step 1: Getting AI responses...
+2025-09-23 01:11:02,896 - casesync - INFO - app.py:149 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-23 01:11:02,897 - casesync - INFO - app.py:151 - Step 2: Finding similar cases...
+2025-09-23 01:11:02,900 - casesync - INFO - app.py:154 - Found 1 similar cases
+2025-09-23 01:11:02,901 - casesync - INFO - app.py:156 - Step 3: Generating summary...
+2025-09-23 01:11:06,107 - casesync - INFO - app.py:159 - Summary generated
+2025-09-23 01:11:06,107 - casesync - INFO - app.py:161 - Step 4: Generating advice...
+2025-09-23 01:11:06,108 - casesync - INFO - app.py:163 - Advice generated
+2025-09-23 01:11:06,108 - casesync - INFO - app.py:165 - Step 5: Extracting keywords...
+2025-09-23 01:11:06,121 - casesync - INFO - app.py:169 - Extracted 10 keywords
+2025-09-23 01:11:06,122 - casesync - INFO - app.py:182 - Results structured successfully
+2025-09-23 01:11:06,122 - casesync - INFO - app.py:90 - AI processing completed
+2025-09-23 01:11:06,123 - casesync - INFO - app.py:104 - SUCCESS: Rendering results page
+2025-09-23 02:05:16,675 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 02:05:16,679 - casesync - INFO - app.py:50 - Raw form data: {}
+2025-09-23 02:05:16,680 - casesync - INFO - app.py:51 - Legal query raw: 'NOT_FOUND'
+2025-09-23 02:05:16,680 - casesync - INFO - app.py:52 - Legal query stripped: ''
+2025-09-23 02:05:16,681 - casesync - INFO - app.py:53 - Query length: 0
+2025-09-23 02:05:16,681 - casesync - INFO - app.py:54 - Case type: general
+2025-09-23 02:05:16,681 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 02:05:16,683 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 02:05:16,684 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 02:05:16,687 - casesync - WARNING - app.py:61 - VALIDATION FAILED: Empty query
+2025-09-23 02:05:25,153 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 02:05:25,153 - casesync - INFO - app.py:50 - Raw form data: {'legal_query': "A patient was injured due to a doctor's failure to follow standard medical \r\n                        procedures. What elements must be proven for a medical negligence claim?", 'case_type': 'general', 'jurisdiction': 'uk'}
+2025-09-23 02:05:25,155 - casesync - INFO - app.py:51 - Legal query raw: 'A patient was injured due to a doctor's failure to follow standard medical 
+                        procedures. What elements must be proven for a medical negligence claim?'
+2025-09-23 02:05:25,155 - casesync - INFO - app.py:52 - Legal query stripped: 'A patient was injured due to a doctor's failure to follow standard medical 
+                        procedures. What elements must be proven for a medical negligence claim?'
+2025-09-23 02:05:25,156 - casesync - INFO - app.py:53 - Query length: 173
+2025-09-23 02:05:25,157 - casesync - INFO - app.py:54 - Case type: general
+2025-09-23 02:05:25,157 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 02:05:25,158 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 02:05:25,159 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 02:05:25,159 - casesync - INFO - app.py:76 - VALIDATION PASSED: Basic checks OK
+2025-09-23 02:05:25,160 - casesync - INFO - app.py:85 - Query stored in session
+2025-09-23 02:05:25,160 - casesync - INFO - app.py:88 - Starting AI processing...
+2025-09-23 02:05:25,160 - casesync - INFO - app.py:146 - Step 1: Getting AI responses...
+2025-09-23 02:05:54,925 - casesync - INFO - app.py:149 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-23 02:05:54,926 - casesync - INFO - app.py:151 - Step 2: Finding similar cases...
+2025-09-23 02:05:55,424 - casesync - INFO - app.py:154 - Found 1 similar cases
+2025-09-23 02:05:55,425 - casesync - INFO - app.py:156 - Step 3: Generating summary...
+2025-09-23 02:05:55,683 - casesync - INFO - app.py:159 - Summary generated
+2025-09-23 02:05:55,683 - casesync - INFO - app.py:161 - Step 4: Generating advice...
+2025-09-23 02:05:55,685 - casesync - INFO - app.py:163 - Advice generated
+2025-09-23 02:05:55,685 - casesync - INFO - app.py:165 - Step 5: Extracting keywords...
+2025-09-23 02:05:55,696 - casesync - INFO - app.py:169 - Extracted 10 keywords
+2025-09-23 02:05:55,697 - casesync - INFO - app.py:182 - Results structured successfully
+2025-09-23 02:05:55,697 - casesync - INFO - app.py:90 - AI processing completed
+2025-09-23 02:05:55,698 - casesync - INFO - app.py:104 - SUCCESS: Rendering results page
+2025-09-23 02:10:06,012 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 02:10:06,012 - casesync - INFO - app.py:50 - Raw form data: {'legal_query': 'What are the basic principles of contract law in the United Kingdom, and how do they apply to everyday agreements?', 'case_type': 'general', 'jurisdiction': 'uk'}
+2025-09-23 02:10:06,020 - casesync - INFO - app.py:51 - Legal query raw: 'What are the basic principles of contract law in the United Kingdom, and how do they apply to everyday agreements?'
+2025-09-23 02:10:06,020 - casesync - INFO - app.py:52 - Legal query stripped: 'What are the basic principles of contract law in the United Kingdom, and how do they apply to everyday agreements?'
+2025-09-23 02:10:06,021 - casesync - INFO - app.py:53 - Query length: 114
+2025-09-23 02:10:06,021 - casesync - INFO - app.py:54 - Case type: general
+2025-09-23 02:10:06,022 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 02:10:06,022 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 02:10:06,023 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 02:10:06,023 - casesync - INFO - app.py:76 - VALIDATION PASSED: Basic checks OK
+2025-09-23 02:10:06,024 - casesync - INFO - app.py:85 - Query stored in session
+2025-09-23 02:10:06,024 - casesync - INFO - app.py:88 - Starting AI processing...
+2025-09-23 02:10:06,025 - casesync - INFO - app.py:146 - Step 1: Getting AI responses...
+2025-09-23 02:10:28,144 - casesync - INFO - app.py:149 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-23 02:10:28,144 - casesync - INFO - app.py:151 - Step 2: Finding similar cases...
+2025-09-23 02:10:28,147 - casesync - INFO - app.py:154 - Found 1 similar cases
+2025-09-23 02:10:28,147 - casesync - INFO - app.py:156 - Step 3: Generating summary...
+2025-09-23 02:10:28,325 - casesync - INFO - app.py:159 - Summary generated
+2025-09-23 02:10:28,325 - casesync - INFO - app.py:161 - Step 4: Generating advice...
+2025-09-23 02:10:28,326 - casesync - INFO - app.py:163 - Advice generated
+2025-09-23 02:10:28,326 - casesync - INFO - app.py:165 - Step 5: Extracting keywords...
+2025-09-23 02:10:28,338 - casesync - INFO - app.py:169 - Extracted 10 keywords
+2025-09-23 02:10:28,339 - casesync - INFO - app.py:182 - Results structured successfully
+2025-09-23 02:10:28,339 - casesync - INFO - app.py:90 - AI processing completed
+2025-09-23 02:10:28,340 - casesync - INFO - app.py:104 - SUCCESS: Rendering results page
+2025-09-23 02:18:57,726 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 02:18:57,727 - casesync - INFO - app.py:50 - Raw form data: {'legal_query': 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?', 'case_type': 'intellectual_property', 'jurisdiction': 'uk'}
+2025-09-23 02:18:57,730 - casesync - INFO - app.py:51 - Legal query raw: 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?'
+2025-09-23 02:18:57,731 - casesync - INFO - app.py:52 - Legal query stripped: 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?'
+2025-09-23 02:18:57,732 - casesync - INFO - app.py:53 - Query length: 249
+2025-09-23 02:18:57,732 - casesync - INFO - app.py:54 - Case type: intellectual_property
+2025-09-23 02:18:57,733 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 02:18:57,733 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 02:18:57,734 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 02:18:57,734 - casesync - INFO - app.py:76 - VALIDATION PASSED: Basic checks OK
+2025-09-23 02:18:57,735 - casesync - INFO - app.py:85 - Query stored in session
+2025-09-23 02:18:57,735 - casesync - INFO - app.py:88 - Starting AI processing...
+2025-09-23 02:18:57,736 - casesync - INFO - app.py:146 - Step 1: Getting AI responses...
+2025-09-23 02:19:33,320 - casesync - INFO - app.py:149 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-23 02:19:33,321 - casesync - INFO - app.py:151 - Step 2: Finding similar cases...
+2025-09-23 02:19:33,321 - casesync - INFO - app.py:154 - Found 0 similar cases
+2025-09-23 02:19:33,321 - casesync - INFO - app.py:156 - Step 3: Generating summary...
+2025-09-23 02:19:37,232 - casesync - INFO - app.py:159 - Summary generated
+2025-09-23 02:19:37,232 - casesync - INFO - app.py:161 - Step 4: Generating advice...
+2025-09-23 02:19:37,233 - casesync - INFO - app.py:163 - Advice generated
+2025-09-23 02:19:37,233 - casesync - INFO - app.py:165 - Step 5: Extracting keywords...
+2025-09-23 02:19:37,235 - casesync - INFO - app.py:169 - Extracted 10 keywords
+2025-09-23 02:19:37,235 - casesync - INFO - app.py:182 - Results structured successfully
+2025-09-23 02:19:37,236 - casesync - INFO - app.py:90 - AI processing completed
+2025-09-23 02:19:37,236 - casesync - INFO - app.py:104 - SUCCESS: Rendering results page
+2025-09-23 02:21:00,587 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 02:21:00,588 - casesync - INFO - app.py:50 - Raw form data: {'legal_query': 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?', 'case_type': 'intellectual_property', 'jurisdiction': 'uk'}
+2025-09-23 02:21:00,588 - casesync - INFO - app.py:51 - Legal query raw: 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?'
+2025-09-23 02:21:00,589 - casesync - INFO - app.py:52 - Legal query stripped: 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?'
+2025-09-23 02:21:00,590 - casesync - INFO - app.py:53 - Query length: 249
+2025-09-23 02:21:00,590 - casesync - INFO - app.py:54 - Case type: intellectual_property
+2025-09-23 02:21:00,590 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 02:21:00,591 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 02:21:00,591 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 02:21:00,591 - casesync - INFO - app.py:76 - VALIDATION PASSED: Basic checks OK
+2025-09-23 02:21:00,592 - casesync - INFO - app.py:85 - Query stored in session
+2025-09-23 02:21:00,592 - casesync - INFO - app.py:88 - Starting AI processing...
+2025-09-23 02:21:00,593 - casesync - INFO - app.py:146 - Step 1: Getting AI responses...
+2025-09-23 02:21:35,317 - casesync - INFO - app.py:149 - AI responses received: ['processing_time', 'models_used', 'combined_analysis', 'model_results', 'overall_confidence', 'model_consistency', 'gpt4_confidence']
+2025-09-23 02:21:35,317 - casesync - INFO - app.py:151 - Step 2: Finding similar cases...
+2025-09-23 02:21:35,317 - casesync - INFO - app.py:154 - Found 0 similar cases
+2025-09-23 02:21:35,318 - casesync - INFO - app.py:156 - Step 3: Generating summary...
+2025-09-23 02:21:35,366 - casesync - INFO - app.py:159 - Summary generated
+2025-09-23 02:21:35,367 - casesync - INFO - app.py:161 - Step 4: Generating advice...
+2025-09-23 02:21:35,367 - casesync - INFO - app.py:163 - Advice generated
+2025-09-23 02:21:35,367 - casesync - INFO - app.py:165 - Step 5: Extracting keywords...
+2025-09-23 02:21:35,369 - casesync - INFO - app.py:169 - Extracted 10 keywords
+2025-09-23 02:21:35,370 - casesync - INFO - app.py:182 - Results structured successfully
+2025-09-23 02:21:35,370 - casesync - INFO - app.py:90 - AI processing completed
+2025-09-23 02:21:35,370 - casesync - INFO - app.py:104 - SUCCESS: Rendering results page
+2025-09-23 02:28:12,628 - casesync - INFO - app.py:49 - === FORM SUBMISSION DEBUG ===
+2025-09-23 02:28:12,629 - casesync - INFO - app.py:50 - Raw form data: {'legal_query': 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?', 'case_type': 'intellectual_property', 'jurisdiction': 'uk'}
+2025-09-23 02:28:12,629 - casesync - INFO - app.py:51 - Legal query raw: 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?'
+2025-09-23 02:28:12,630 - casesync - INFO - app.py:52 - Legal query stripped: 'A small business created a new logo, but a larger competitor started using a nearly identical design. What protections exist under UK intellectual property law, and could the small business pursue an action for passing off or trademark infringement?'
+2025-09-23 02:28:12,631 - casesync - INFO - app.py:53 - Query length: 249
+2025-09-23 02:28:12,631 - casesync - INFO - app.py:54 - Case type: intellectual_property
+2025-09-23 02:28:12,632 - casesync - INFO - app.py:55 - Jurisdiction: uk
+2025-09-23 02:28:12,632 - casesync - INFO - app.py:56 - Request method: POST
+2025-09-23 02:28:12,633 - casesync - INFO - app.py:57 - Request content type: application/x-www-form-urlencoded
+2025-09-23 02:28:12,634 - casesync - INFO - app.py:76 - VALIDATION PASSED: Basic checks OK
+2025-09-23 02:28:12,636 - casesync - INFO - app.py:85 - Query stored in session
+2025-09-23 02:28:12,637 - casesync - INFO - app.py:88 - Starting AI processing...
+2025-09-23 02:28:12,638 - casesync - INFO - app.py:146 - Step 1: Getting AI responses...

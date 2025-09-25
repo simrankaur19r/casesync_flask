@@ -1,0 +1,555 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - CaseSync{% endblock %}
+
+{% block extra_css %}
+<style>
+.confidence-bar {
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.confidence-high { background-color: #28a745; }
+.confidence-medium { background-color: #ffc107; }
+.confidence-low { background-color: #dc3545; }
+
+.keyword-tag {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 0.25rem 0.5rem;
+    margin: 0.125rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.case-relevance-badge {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+}
+
+.processing-time {
+    font-family: 'Courier New', monospace;
+    background-color: #f8f9fa;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.section-divider {
+    border-left: 4px solid;
+    padding-left: 1rem;
+    margin: 1rem 0;
+}
+
+.section-divider.primary { border-color: var(--bs-primary); }
+.section-divider.success { border-color: var(--bs-success); }
+.section-divider.info { border-color: var(--bs-info); }
+.section-divider.warning { border-color: var(--bs-warning); }
+
+.risk-level-high { color: #dc3545; }
+.risk-level-medium { color: #ffc107; }
+.risk-level-low { color: #28a745; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header with Query Info -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h3 class="card-title mb-1">
+                                <i class="fas fa-chart-line me-2"></i>Legal Analysis Results
+                            </h3>
+                            <p class="mb-0 opacity-75">
+                                Analysis completed • Processing time: 
+                                <span class="processing-time text-dark">{{ results.processing_time }}</span>
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-light btn-sm" onclick="window.print()">
+                                <i class="fas fa-print me-1"></i>Print
+                            </button>
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm ms-1">
+                                <i class="fas fa-plus me-1"></i>New Query
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6 class="text-muted mb-2">
+                                <i class="fas fa-question-circle me-1"></i>Your Query:
+                            </h6>
+                            <p class="mb-3 p-3 bg-light rounded">{{ query }}</p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Case Type</small>
+                                    <span class="badge bg-secondary">{{ case_type.title() }}</span>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Jurisdiction</small>
+                                    <span class="badge bg-info">{{ jurisdiction.upper() }}</span>
+                                </div>
+                                <!-- Replace the confidence bar section with this safer version -->
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Confidence</small>
+                                    <div class="d-flex align-items-center">
+                                        {% set confidence_score = results.confidence_score or 75 %}
+                                        {% set confidence_level = results.summary.confidence_level if results.summary and results.summary.confidence_level else 'medium' %}
+                                        <div class="confidence-bar flex-grow-1 me-2 confidence-{{ confidence_level.lower() }}">
+                                            <div class="h-100" style="width: {{ confidence_score }}%"></div>
+                                        </div>
+                                        <small class="fw-bold">{{ confidence_score }}%</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Similar Cases</small>
+                                    <span class="fw-bold">{{ results.similar_cases|length }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Main Analysis Column -->
+        <div class="col-lg-8">
+            <!-- Executive Summary -->
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-clipboard-list me-2"></i>Executive Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">{{ results.summary.executive_summary }}</p>
+                    
+                    {% if results.summary.key_points %}
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-star me-1 text-warning"></i>Key Points:
+                    </h6>
+                    <ul class="list-group list-group-flush">
+                        {% for point in results.summary.key_points %}
+                        <li class="list-group-item border-0 px-0">
+                            <i class="fas fa-check-circle me-2 text-success"></i>{{ point }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- AI Analysis -->
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-brain me-2"></i>AI Legal Analysis
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if results.ai_analysis.combined_analysis %}
+                        {% set analysis = results.ai_analysis.combined_analysis %}
+                        
+                        <!-- Legal Issues -->
+                        {% if analysis.legal_issues %}
+                        <div class="section-divider primary">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Legal Issues Identified
+                            </h6>
+                            <ul class="mb-3">
+                                {% for issue in analysis.legal_issues %}
+                                <li>{{ issue }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <!-- Legal Principles -->
+                        {% if analysis.legal_principles %}
+                        <div class="section-divider success">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-balance-scale me-2"></i>Relevant Legal Principles
+                            </h6>
+                            <ul class="mb-3">
+                                {% for principle in analysis.legal_principles %}
+                                <li>{{ principle }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <!-- Precedents -->
+                        {% if analysis.precedents %}
+                        <div class="section-divider info">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-landmark me-2"></i>Potential Precedents
+                            </h6>
+                            <ul class="mb-3">
+                                {% for precedent in analysis.precedents %}
+                                <li>{{ precedent }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <!-- Recommendations -->
+                        {% if analysis.recommendations %}
+                        <div class="section-divider warning">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-lightbulb me-2"></i>Recommendations
+                            </h6>
+                            <ul class="mb-3">
+                                {% for rec in analysis.recommendations %}
+                                <li>{{ rec }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <!-- Considerations -->
+                        {% if analysis.considerations %}
+                        <div class="section-divider warning">
+                            <h6 class="fw-bold mb-3">
+                                <i class="fas fa-shield-alt me-2"></i>Important Considerations
+                            </h6>
+                            <ul>
+                                {% for consideration in analysis.considerations %}
+                                <li>{{ consideration }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Analysis is currently unavailable. Please try again later.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Legal Advice -->
+            {% if results.advice %}
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-user-tie me-2"></i>Legal Advice & Recommendations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Immediate Actions -->
+                    {% if results.advice.immediate_actions %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-danger">
+                            <i class="fas fa-clock me-2"></i>Immediate Actions Required:
+                        </h6>
+                        <ul class="list-group">
+                            {% for action in results.advice.immediate_actions %}
+                            <li class="list-group-item border-start border-danger border-3">
+                                <i class="fas fa-arrow-right me-2 text-danger"></i>{{ action }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <!-- Legal Strategies -->
+                    {% if results.advice.legal_strategies %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-primary">
+                            <i class="fas fa-chess me-2"></i>Recommended Legal Strategies:
+                        </h6>
+                        <ul class="list-group">
+                            {% for strategy in results.advice.legal_strategies %}
+                            <li class="list-group-item border-start border-primary border-3">
+                                <i class="fas fa-lightbulb me-2 text-primary"></i>{{ strategy }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <!-- Risk Assessment -->
+                    {% if results.advice.risk_assessment %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-warning">
+                            <i class="fas fa-shield-alt me-2"></i>Risk Assessment:
+                        </h6>
+                        <div class="row g-2">
+                            {% for risk in results.advice.risk_assessment %}
+                            <div class="col-12">
+                                <div class="card bg-light">
+                                    <div class="card-body py-2">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <span class="flex-grow-1">{{ risk.description }}</span>
+                                            <span class="badge bg-{{ 'danger' if risk.level == 'High' else 'warning' if risk.level == 'Medium' else 'success' }} ms-2">
+                                                {{ risk.level }} Risk
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Next Steps -->
+                    {% if results.advice.next_steps %}
+                    <div class="mb-3">
+                        <h6 class="fw-bold text-success">
+                            <i class="fas fa-route me-2"></i>Next Steps:
+                        </h6>
+                        <ol class="list-group list-group-numbered">
+                            {% for step in results.advice.next_steps %}
+                            <li class="list-group-item">{{ step }}</li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                    {% endif %}
+
+                    <!-- Disclaimer -->
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Disclaimer:</strong> {{ results.advice.disclaimer }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Keywords -->
+            {% if results.keywords %}
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-tags me-2"></i>Key Legal Terms
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% for keyword in results.keywords[:10] %}
+                        <span class="keyword-tag">
+                            {{ keyword.word }}
+                            <small class="text-muted">({{ keyword.frequency }})</small>
+                        </span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Similar Cases -->
+            {% if results.similar_cases %}
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-search me-2"></i>Similar Cases Found
+                    </h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for case in results.similar_cases %}
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-1 fw-bold">{{ case.name }}</h6>
+                                <span class="case-relevance-badge badge bg-{{ 'success' if case.relevance_level == 'Very High' else 'primary' if case.relevance_level == 'High' else 'warning' if case.relevance_level == 'Medium' else 'secondary' }}">
+                                    {{ case.relevance_score }}% match
+                                </span>
+                            </div>
+                            <p class="mb-2 small">{{ case.summary[:150] }}{% if case.summary|length > 150 %}...{% endif %}</p>
+                            <div class="small text-muted">
+                                <span class="badge bg-light text-dark me-2">{{ case.year }}</span>
+                                <span class="badge bg-light text-dark me-2">{{ case.jurisdiction.upper() }}</span>
+                                <span class="badge bg-light text-dark">{{ case.case_type.replace('_', ' ').title() }}</span>
+                            </div>
+                            {% if case.citation %}
+                            <div class="mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-bookmark me-1"></i>{{ case.citation }}
+                                </small>
+                            </div>
+                            {% endif %}
+                            
+                            <!-- Case Details (Collapsible) -->
+                            <div class="mt-2">
+                                <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#case-{{ loop.index }}" aria-expanded="false">
+                                    <i class="fas fa-eye me-1"></i>View Details
+                                </button>
+                                <div class="collapse mt-2" id="case-{{ loop.index }}">
+                                    <div class="card card-body bg-light">
+                                        <h6 class="fw-bold">Key Facts:</h6>
+                                        <p class="small mb-2">{{ case.key_facts }}</p>
+                                        
+                                        <h6 class="fw-bold">Legal Principles:</h6>
+                                        <ul class="small mb-2">
+                                            {% for principle in case.legal_principles %}
+                                            <li>{{ principle }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                        
+                                        <h6 class="fw-bold">Outcome:</h6>
+                                        <p class="small mb-1">{{ case.outcome }}</p>
+                                        
+                                        <div class="text-end">
+                                            <span class="badge bg-{{ 'success' if case.precedent_value == 'High' else 'warning' if case.precedent_value == 'Medium' else 'secondary' }}">
+                                                {{ case.precedent_value }} Precedent Value
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Topics -->
+            {% if results.summary.topics %}
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-sitemap me-2"></i>Legal Topics Identified
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% for topic in results.summary.topics %}
+                    <div class="mb-3">
+                        <h6 class="fw-bold mb-1">{{ topic.name }}</h6>
+                        <div>
+                            {% for keyword in topic.keywords %}
+                            <span class="badge bg-light text-dark me-1">{{ keyword }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Models Used -->
+            {% if results.ai_analysis.models_used %}
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h6 class="card-title mb-0">
+                        <i class="fas fa-robot me-2"></i>Analysis Details
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">AI Models Used:</small>
+                        {% for model in results.ai_analysis.models_used %}
+                        <span class="badge bg-primary me-1">{{ model }}</span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">Processing Time:</small>
+                        <span class="processing-time">{{ results.processing_time }}</span>
+                    </div>
+                    
+                    {% if results.ai_analysis.overall_confidence %}
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">Model Confidence:</small>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: {{ (results.ai_analysis.overall_confidence * 100)|round }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ (results.ai_analysis.overall_confidence * 100)|round }}%</small>
+                    </div>
+                    {% endif %}
+                    
+                    {% if results.ai_analysis.model_consistency %}
+                    <div>
+                        <small class="text-muted d-block mb-1">Model Consistency:</small>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-info" style="width: {{ (results.ai_analysis.model_consistency * 100)|round }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ (results.ai_analysis.model_consistency * 100)|round }}%</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus me-2"></i>New Analysis
+                </a>
+                <button type="button" class="btn btn-outline-secondary btn-lg" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i>Print Results
+                </button>
+                <button type="button" class="btn btn-outline-info btn-lg" onclick="shareResults()">
+                    <i class="fas fa-share me-2"></i>Share
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function shareResults() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'CaseSync Legal Analysis Results',
+            text: 'Check out my legal analysis from CaseSync',
+            url: window.location.href
+        }).catch(console.error);
+    } else {
+        // Fallback: copy URL to clipboard
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            alert('Results URL copied to clipboard!');
+        }).catch(() => {
+            prompt('Copy this URL to share:', window.location.href);
+        });
+    }
+}
+
+// Auto-expand first similar case if only one result
+document.addEventListener('DOMContentLoaded', function() {
+    const cases = document.querySelectorAll('[id^="case-"]');
+    if (cases.length === 1) {
+        const collapse = new bootstrap.Collapse(cases[0]);
+        collapse.show();
+    }
+});
+
+// Print styling
+window.addEventListener('beforeprint', function() {
+    // Expand all collapsed sections for printing
+    document.querySelectorAll('.collapse').forEach(el => {
+        el.classList.add('show');
+    });
+});
+
+window.addEventListener('afterprint', function() {
+    // Collapse sections after printing
+    document.querySelectorAll('.collapse').forEach(el => {
+        if (!el.classList.contains('show')) {
+            el.classList.remove('show');
+        }
+    });
+});
+</script>
+{% endblock %}

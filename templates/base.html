@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CaseSync - AI-Driven Legal Research{% endblock %}</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Add this after your Font Awesome link -->
+    
+    
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div id="particles-js"></div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="fas fa-gavel me-2"></i>CaseSync
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('history') }}">
+                            <i class="fas fa-history me-1"></i>History
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">
+                            <i class="fas fa-info-circle me-1"></i>About
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <span class="navbar-text">
+                            <i class="fas fa-robot me-1"></i>AI-Powered Legal Research
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' if category == 'success' else 'info' }} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-{{ 'exclamation-triangle' if category == 'error' else 'check-circle' if category == 'success' else 'info-circle' }} me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="container-fluid py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-gavel me-2"></i>CaseSync</h5>
+                    <p class="mb-2">AI-Driven Legal Research Platform</p>
+                    <p class="text-muted small">
+                        Empowering solicitors with intelligent case analysis and research tools.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Features</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-1 text-success"></i>AI Case Analysis</li>
+                        <li><i class="fas fa-check me-1 text-success"></i>Similar Case Matching</li>
+                        <li><i class="fas fa-check me-1 text-success"></i>Legal Advice Summary</li>
+                        <li><i class="fas fa-check me-1 text-success"></i>Secure API Integration</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Technology</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-brain me-1 text-info"></i>GPT-4 Integration</li>
+                         <li><i class="fas fa-brain me-1 text-info"></i>Gimini Integration</li>
+                        <li><i class="fas fa-shield-alt me-1 text-warning"></i>Secure Processing</li>
+                        <li><i class="fas fa-tachometer-alt me-1 text-success"></i>Fast Response</li>
+                        <li><i class="fas fa-lock me-1 text-danger"></i>Data Privacy</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-muted">
+                        &copy; {{ current_year }} CaseSync. Educational Project - MSc Computer Science.
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0 text-muted">
+                        <i class="fas fa-code me-1"></i>Built with Flask & Python
+                        <span class="ms-2">v{{ app_version }}</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal Disclaimer Modal -->
+    <div class="modal fade" id="disclaimerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                        Legal Disclaimer
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <strong>Important Notice:</strong>
+                    </div>
+                    <p>
+                        The analysis and advice provided by CaseSync is generated by artificial intelligence 
+                        and should <strong>not be considered as professional legal advice</strong>.
+                    </p>
+                    <ul>
+                        <li>AI-generated content may contain errors or omissions</li>
+                        <li>Legal situations are complex and require professional expertise</li>
+                        <li>Always consult with a qualified solicitor or barrister</li>
+                        <li>This tool is for research and educational purposes only</li>
+                    </ul>
+                    <p class="mb-0">
+                        <strong>By using this service, you acknowledge that you understand these limitations.</strong>
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                        I Understand
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    {% block extra_js %}{% endblock %}
+
+    <!-- Show disclaimer on first visit -->
+    <script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Existing disclaimer code
+                if (!localStorage.getItem('casesync_disclaimer_shown')) {
+                    const modal = new bootstrap.Modal(document.getElementById('disclaimerModal'));
+                    modal.show();
+                    localStorage.setItem('casesync_disclaimer_shown', 'true');
+                }
+                
+                // Mobile optimization for particles
+                const isMobile = window.innerWidth < 768;
+                const particleCount = isMobile ? 25 : 50;
+                const particleSpeed = isMobile ? 0.3 : 0.5;
+                
+                // Initialize particles
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: particleCount, density: { enable: true, value_area: 800 } },
+                        color: { value: '#3b82f6' },
+                        opacity: { value: 0.08, random: true, anim: { enable: true, speed: 1, opacity_min: 0.03 } },
+                        size: { value: 2, random: true, anim: { enable: true, speed: 2, size_min: 0.5 } },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#3b82f6',
+                            opacity: 0.04,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: particleSpeed,
+                            direction: 'none',
+                            random: false,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: !isMobile, mode: 'grab' },
+                            resize: true
+                        },
+                        modes: {
+                            grab: { distance: 140, line_linked: { opacity: 0.1 } }
+                        }
+                    },
+                    retina_detect: true
+                });
+            });
+            </script>
+
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 50, density: { enable: true, value_area: 800 } },
+                color: { value: '#3b82f6' },
+                opacity: { value: 0.1, random: true },
+                size: { value: 2, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#3b82f6',
+                    opacity: 0.05,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 0.5,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'repulse' },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+</body>
+</html>
